@@ -31,12 +31,12 @@ import java.util.Locale
  * adalah konstanta brand + helper tampilan wordmark/footer/dialog.
  */
 object Brand {
-    const val APP_NAME = "museApk"
-    const val BASE_NAME = "museApk"
+    const val APP_NAME = "Multi Muse"
+    const val BASE_NAME = "Multi Muse"
     const val BY_LABEL = "by devcoderama"
     const val CERT_LINE =
         "Aplikasi ini adalah karya asli devcoderama dan teridentifikasi melalui sertifikat penanda tangan digitalnya."
-    const val FOOTER_LABEL = "museApk by devcoderama"
+    const val FOOTER_LABEL = "Multi Muse by devcoderama"
     const val MADE_BY_LABEL = "Dibuat oleh devcoderama"
     const val OWNER = "devcoderama"
 

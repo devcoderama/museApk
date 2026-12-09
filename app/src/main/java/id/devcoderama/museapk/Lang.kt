@@ -305,7 +305,7 @@ object Lang {
         "Mode jaga slot tetap hidup menyala" to "Keep-slots-alive mode on",
         "Izin notifikasi ditolak, mode tetap mati" to "Notification permission denied, mode stays off",
         "TENTANG" to "ABOUT",
-        "Tentang museApk" to "About museApk",
+        "Tentang Multi Muse" to "About Multi Muse",
         "JARINGAN" to "NETWORK",
         "VPN & Cek IP" to "VPN & IP Check",
         "Proxy Semua Akun" to "Proxy for All Accounts",
@@ -421,8 +421,8 @@ object Lang {
         Brand.CERT_LINE to
             "This app is an original work by devcoderama and is identified by its digital signing certificate.",
         "Jaga slot tetap hidup" to "Keep slots alive",
-        "Menjaga slot hangat museApk tetap hidup" to "Keeps museApk warm slots alive",
-        "museApk menjaga slot tetap hidup" to "museApk is keeping slots alive",
+        "Menjaga slot hangat Multi Muse tetap hidup" to "Keeps Multi Muse warm slots alive",
+        "Multi Muse menjaga slot tetap hidup" to "Multi Muse is keeping slots alive",
         "Slot hangat dijaga agar tidak ditutup Android. Ketuk untuk membuka." to
             "Warm slots are kept from being closed by Android. Tap to open.",
         "Akun Muse" to "Muse Account",

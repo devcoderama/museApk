@@ -542,7 +542,7 @@ internal class SettingsTab(
                     "IP publik: gagal diperiksa — cek koneksi internet"
                 }
                 statusView.text = "$ipLine\n$proxyLine\n\n" +
-                    "Catatan: VPN tunnel belum tersedia di museApk — " +
+                    "Catatan: VPN tunnel belum tersedia di Multi Muse — " +
                     "IP di atas adalah IP keluar saat ini."
                 buildContent()
             }
@@ -812,7 +812,7 @@ internal class SettingsTab(
                 isClickable = true
                 setOnClickListener { Brand.showAbout(host) }
                 addView(TextView(host).apply {
-                    text = Lang.tr(host, "Tentang museApk")
+                    text = Lang.tr(host, "Tentang Multi Muse")
                     setTextColor(theme.textPrimary)
                     textSize = 14.5f
                     layoutParams = LinearLayout.LayoutParams(0, -2, 1.0f)

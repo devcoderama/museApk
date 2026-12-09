@@ -93,7 +93,7 @@ class KeepAliveService : Service() {
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         return Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle(Lang.tr(this, "museApk menjaga slot tetap hidup"))
+            .setContentTitle(Lang.tr(this, "Multi Muse menjaga slot tetap hidup"))
             .setContentText(
                 Lang.tr(this, "Slot hangat dijaga agar tidak ditutup Android. Ketuk untuk membuka.")
             )

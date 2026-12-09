@@ -199,7 +199,7 @@ class BroadcastService : Service() {
             getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager?
         if (notificationManager != null) {
             val channel = NotificationChannel(
-                CH_FG, "Broadcast museApk", NotificationManager.IMPORTANCE_LOW
+                CH_FG, "Broadcast Multi Muse", NotificationManager.IMPORTANCE_LOW
             )
             channel.description = "Progres pengiriman Broadcast di background"
             channel.setShowBadge(false)
