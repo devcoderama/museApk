@@ -56,6 +56,7 @@ internal class AddAccountDrawable(
         paint.colorFilter = colorFilter
     }
 
+    @Suppress("DEPRECATION")
     override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
 
     override fun getIntrinsicWidth(): Int = sizeHint

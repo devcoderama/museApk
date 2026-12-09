@@ -330,6 +330,7 @@ internal class AppTheme private constructor(
         }
 
         /** Samakan warna chrome jendela (status bar / nav bar) dengan latar tema. */
+        @Suppress("DEPRECATION")
         fun applyChrome(activity: Activity) {
             val theme = of(activity)
             val window = activity.window
