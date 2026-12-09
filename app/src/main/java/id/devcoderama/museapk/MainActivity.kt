@@ -1684,10 +1684,19 @@ class MainActivity : Activity() {
         if (wallpaper != null) {
             val wallpaperDrawable = BitmapDrawable(resources, wallpaper)
             wallpaperDrawable.gravity = Gravity.FILL
+            // Lapisan gelap 50% di atas wallpaper, seperti aplikasi asli:
+            // warna bg tema (alpha dipaksa 0x80) bila temanya gelap;
+            // bila temanya terang, bg tema hampir putih dan justru
+            // me-washout wallpaper — pakai hitam 50% (#80000000).
+            val dimColor = if (theme.dark) {
+                theme.bg and 0x00FFFFFF or Int.MIN_VALUE
+            } else {
+                Int.MIN_VALUE
+            }
             return LayerDrawable(
                 arrayOf<Drawable>(
                     wallpaperDrawable,
-                    ColorDrawable(theme.bg and 0x00FFFFFF or Int.MIN_VALUE)
+                    ColorDrawable(dimColor)
                 )
             )
         }
