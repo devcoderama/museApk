@@ -15,6 +15,15 @@ android {
         versionName = "1.0.0"
     }
 
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a")
+            isUniversalApk = true
+        }
+    }
+
     signingConfigs {
         create("release") {
             val storeFileProp = findProperty("museapkStoreFile") as String?

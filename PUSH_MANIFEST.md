@@ -14,6 +14,21 @@ Semua file di bawah ini adalah TEKS — dorong lewat `github push-files` CLI
 - `PremiumIntroActivity.kt` — DIHAPUS (paywall). Jangan ikutkan; pastikan tidak
   ada di repo. (File asli masih bisa dipulihkan dari trash lokal bila perlu:
   trash_id `20261209-092511-baeedf74bf154240ad3c0231431be417`.)
+- `.github/workflows/` — file workflow GitHub Actions TIDAK bisa lewat
+  push-files CLI (GitHub App diblokir untuk path itu); workflow dibuat/dikelola
+  lewat web UI GitHub. Salinan lokal ada di `.github/workflows/build-release.yml`.
+
+## GitHub Actions secrets (dibuat via web UI, 9 Des 2026 — NILAI TIDAK DICATAT DI SINI)
+
+- `ANDROID_KEYSTORE_BASE64` — keystore rilis (base64), dari
+  `~/workspace/android-build/signing/museapk-release.jks`
+- `KEYSTORE_PASSWORD` + `KEY_PASSWORD` — kata sandi keystore/kunci, dari
+  `~/workspace/android-build/signing/museapk-release.pass` (mode 600)
+- Workflow `.github/workflows/build-release.yml`: tiap push ke `main` build
+  release APK bertanda tangan (keystore sama → key tidak ganti-ganti) +
+  upload artifact + publish otomatis ke GitHub Release rolling `latest`
+  (prerelease, APK selalu yang terbaru); push tag `v*` → buat GitHub Release
+  berversi berisi APK.
 
 ## File yang di-push (68 file teks)
 
@@ -94,18 +109,23 @@ Semua file di bawah ini adalah TEKS — dorong lewat `github push-files` CLI
 - `app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml`
 - `app/src/main/res/values/styles.xml`
 
-## APK hasil build lokal (9 Des 2026, TIDAK di-push — instal dari file)
+## APK hasil build lokal (9 Des 2026, TIDAK di-push — instal dari file / GitHub Releases)
 
 - Debug: `app/build/outputs/apk/debug/app-debug.apk`
   6.254.799 byte, package `id.devcoderama.museapk.debug`, label `museApk`
   SHA-256: `b749fafe75373cde4096467be8bd2583893cb5c0e94c938705c82160ac69ea7a`
-- Release: `app/build/outputs/apk/release/app-release.apk`
-  3.350.197 byte, package `id.devcoderama.museapk`, versionCode 1,
-  versionName 1.0.0, label `museApk`
-  SHA-256: `fe8232dda659b5458ca71cbbf0a8ee54786f9fcd8920b53eb20cf5d4f65e1968`
-  Signer SHA-1: `6F:97:E0:35:54:2D:50:AC:0B:43:8D:AF:DE:99:81:DF:23:B6:AC:4D`
+- Release (sejak 9 Des 16:46 WIB: ABI split — 2 file): `app/build/outputs/apk/release/`
+  - `app-arm64-v8a-release.apk` + `app-universal-release.apk`, masing-masing
+    3.350.197 byte (ukuran sama — aplikasi tanpa native .so, jadi isi kedua
+    file identik; split tetap dibuat sesuai permintaan)
+  - package `id.devcoderama.museapk`, versionCode 1, versionName 1.0.0,
+    label `museApk`
+  - Signer SHA-1: `6F:97:E0:35:54:2D:50:AC:0B:43:8D:AF:DE:99:81:DF:23:B6:AC:4D`
   (keystore persisten `~/workspace/android-build/signing/museapk-release.jks`,
   alias `museapk`)
+  - Release pertama (single `app-release.apk`, SHA-256
+    `fe8232dda659b5458ca71cbbf0a8ee54786f9fcd8920b53eb20cf5d4f65e1968`)
+    sudah diganti skema split; jangan cari file itu di build baru.
 
 ## Verifikasi build (9 Des 2026)
 
