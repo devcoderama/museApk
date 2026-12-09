@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+    <style name="BroadcastTheme" parent="@style/AppTheme">
+        <item name="android:windowBackground">@drawable/aurora_window</item>
+        <item name="android:windowAnimationStyle">@style/WindowAnimNone</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+    <style name="SheetBottomAnim" parent="">
+        <item name="android:windowEnterAnimation">@anim/sheet_up</item>
+        <item name="android:windowExitAnimation">@anim/sheet_down</item>
+    </style>
+    <style name="SheetScaleAnim" parent="">
+        <item name="android:windowEnterAnimation">@anim/modal_scale_in</item>
+        <item name="android:windowExitAnimation">@anim/modal_scale_out</item>
+    </style>
+    <style name="SlotTheme" parent="@style/AppTheme">
+        <item name="android:windowBackground">@drawable/aurora_window</item>
+        <item name="android:windowAnimationStyle">@style/WindowAnimNone</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+    <style name="WindowAnimNone" parent="">
+        <item name="android:windowEnterAnimation">@null</item>
+        <item name="android:windowExitAnimation">@null</item>
+    </style>
+</resources>

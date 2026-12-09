@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="35" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+        android:theme="@style/AppTheme"
+        android:label="museApk"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:hardwareAccelerated="true"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:label="museApk"
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:theme="@style/BroadcastTheme"
+            android:label="Kirim Broadcast"
+            android:name=".BroadcastActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:label="Muse Talk"
+            android:name=".MuseTalkActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:label="Diagnostik"
+            android:name=".DiagnosticsActivity"
+            android:exported="false" />
+
+        <activity
+            android:label="Log Unduhan"
+            android:name=".DownloadLogActivity"
+            android:exported="false" />
+
+        <service
+            android:name=".BroadcastService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
+            android:name=".KeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the user-opened warm account slots alive in the background at the user's explicit opt-in" />
+        </service>
+
+        <activity
+            android:theme="@style/SlotTheme"
+            android:label="Akun 1"
+            android:name=".Acc1Activity"
+            android:exported="false"
+            android:process=":acc1"
+            android:taskAffinity="id.devcoderama.museapk.acc1"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:theme="@style/SlotTheme"
+            android:label="Akun 2"
+            android:name=".Acc2Activity"
+            android:exported="false"
+            android:process=":acc2"
+            android:taskAffinity="id.devcoderama.museapk.acc2"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:theme="@style/SlotTheme"
+            android:label="Akun 3"
+            android:name=".Acc3Activity"
+            android:exported="false"
+            android:process=":acc3"
+            android:taskAffinity="id.devcoderama.museapk.acc3"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:theme="@style/SlotTheme"
+            android:label="Akun 4"
+            android:name=".Acc4Activity"
+            android:exported="false"
+            android:process=":acc4"
+            android:taskAffinity="id.devcoderama.museapk.acc4"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:theme="@style/SlotTheme"
+            android:label="Akun 5"
+            android:name=".Acc5Activity"
+            android:exported="false"
+            android:process=":acc5"
+            android:taskAffinity="id.devcoderama.museapk.acc5"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:theme="@style/SlotTheme"
+            android:label="Akun 6"
+            android:name=".Acc6Activity"
+            android:exported="false"
+            android:process=":acc6"
+            android:taskAffinity="id.devcoderama.museapk.acc6"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:theme="@style/SlotTheme"
+            android:label="Akun 7"
+            android:name=".Acc7Activity"
+            android:exported="false"
+            android:process=":acc7"
+            android:taskAffinity="id.devcoderama.museapk.acc7"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:theme="@style/SlotTheme"
+            android:label="Akun 8"
+            android:name=".Acc8Activity"
+            android:exported="false"
+            android:process=":acc8"
+            android:taskAffinity="id.devcoderama.museapk.acc8"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:theme="@style/SlotTheme"
+            android:label="Akun 9"
+            android:name=".Acc9Activity"
+            android:exported="false"
+            android:process=":acc9"
+            android:taskAffinity="id.devcoderama.museapk.acc9"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:theme="@style/SlotTheme"
+            android:label="Akun 10"
+            android:name=".Acc10Activity"
+            android:exported="false"
+            android:process=":acc10"
+            android:taskAffinity="id.devcoderama.museapk.acc10"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+    </application>
+
+</manifest>
